@@ -3,17 +3,16 @@ package com.zero.savings.persistence.classroom;
 import com.zero.savings.domain.classroom.Classroom;
 import com.zero.savings.domain.classroom.ClassroomFilter;
 import com.zero.savings.domain.classroom.ClassroomRepository;
-import com.zero.savings.domain.shared.PageQuery;
-import com.zero.savings.domain.shared.PageResult;
-import com.zero.savings.persistence.util.SpecificationUtil;
+import com.zero.savings.domain.shared.pagination.PageQuery;
+import com.zero.savings.domain.shared.pagination.PageResult;
+import com.zero.savings.persistence.shared.pagination.PageMapper;
+import com.zero.savings.persistence.shared.pagination.PageableFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 
 @RequiredArgsConstructor
@@ -25,16 +24,10 @@ class ClassroomJpaRepositoryAdapter implements ClassroomRepository {
 
     @Override
     public PageResult<Classroom> findAll(ClassroomFilter filter, PageQuery pageQuery) {
-
-        Specification<ClassroomJpaEntity> spec = SpecificationUtil
-                .stringLike(ClassroomJpaEntity.FIELD_NAME, filter.name());
-
-        Pageable pageable = PageRequest.of(pageQuery.getPage(), pageQuery.getSize());
-
+        Specification<ClassroomJpaEntity> spec = ClassroomSpecification.byFilter(filter);
+        Pageable pageable = PageableFactory.from(pageQuery);
         Page<ClassroomJpaEntity> page = repository.findAll(spec, pageable);
-        List<Classroom> items = page.getContent().stream().map(mapper::toDomain).toList();
-
-        return new PageResult<>(items, page.getTotalElements());
+        return PageMapper.toPageResult(page, mapper::toDomain);
     }
 
     @Override

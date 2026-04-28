@@ -1,4 +1,4 @@
-package com.zero.savings.persistence.shared;
+package com.zero.savings.persistence.base;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;

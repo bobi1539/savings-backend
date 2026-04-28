@@ -1,7 +1,7 @@
 package com.zero.savings.application.shared;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.zero.savings.domain.shared.Auditable;
+import com.zero.savings.domain.shared.base.Auditable;
 import lombok.Getter;
 
 import java.time.Instant;

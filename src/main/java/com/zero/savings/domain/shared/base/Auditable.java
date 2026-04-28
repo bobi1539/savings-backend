@@ -1,4 +1,4 @@
-package com.zero.savings.domain.shared;
+package com.zero.savings.domain.shared.base;
 
 import lombok.Getter;
 import lombok.Setter;

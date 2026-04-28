@@ -1,7 +1,7 @@
 package com.zero.savings.domain.classroom;
 
-import com.zero.savings.domain.shared.PageQuery;
-import com.zero.savings.domain.shared.PageResult;
+import com.zero.savings.domain.shared.pagination.PageQuery;
+import com.zero.savings.domain.shared.pagination.PageResult;
 
 import java.util.Optional;
 

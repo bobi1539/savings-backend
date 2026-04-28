@@ -8,8 +8,8 @@ import com.zero.savings.application.util.PageUtil;
 import com.zero.savings.domain.classroom.Classroom;
 import com.zero.savings.domain.classroom.ClassroomFilter;
 import com.zero.savings.domain.classroom.ClassroomRepository;
-import com.zero.savings.domain.shared.PageQuery;
-import com.zero.savings.domain.shared.PageResult;
+import com.zero.savings.domain.shared.pagination.PageQuery;
+import com.zero.savings.domain.shared.pagination.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

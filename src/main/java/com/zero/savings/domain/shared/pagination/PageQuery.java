@@ -1,4 +1,4 @@
-package com.zero.savings.domain.shared;
+package com.zero.savings.domain.shared.pagination;
 
 import lombok.Getter;
 

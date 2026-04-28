@@ -1,6 +1,6 @@
 package com.zero.savings.persistence.classroom;
 
-import com.zero.savings.persistence.shared.AuditableJpaEntity;
+import com.zero.savings.persistence.base.AuditableJpaEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
