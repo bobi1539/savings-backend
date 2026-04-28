@@ -1,4 +1,4 @@
-package com.zero.savings.application.shared;
+package com.zero.savings.application.shared.base;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.zero.savings.domain.shared.base.Auditable;

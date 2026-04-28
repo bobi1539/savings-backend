@@ -8,7 +8,7 @@ import com.zero.savings.application.classroom.usecase.CreateClassroomUseCase;
 import com.zero.savings.application.classroom.usecase.GetClassroomByIdUseCase;
 import com.zero.savings.application.classroom.usecase.GetClassroomsUseCase;
 import com.zero.savings.application.classroom.usecase.UpdateClassroomUseCase;
-import com.zero.savings.application.shared.PageResponse;
+import com.zero.savings.application.shared.pagination.PageResponse;
 import com.zero.savings.delivery.web.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,15 +26,8 @@ public class ClassroomController {
 
     @GetMapping
     public ApiResponse<PageResponse<ClassroomResponse>> getClassrooms(
-            @RequestParam(required = false) String name,
-            @RequestParam(required = false, defaultValue = "1") int page,
-            @RequestParam(required = false, defaultValue = "10") int size
+            @ModelAttribute ClassroomPageRequest request
     ) {
-        ClassroomPageRequest request = ClassroomPageRequest.builder()
-                .name(name)
-                .page(page)
-                .size(size)
-                .build();
         PageResponse<ClassroomResponse> response = getClassrooms.execute(request);
         return ApiResponse.success(ClassroomApiCode.GET_SUCCESS, response);
     }

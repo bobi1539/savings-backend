@@ -1,4 +1,4 @@
-package com.zero.savings.application.shared;
+package com.zero.savings.application.shared.pagination;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.Getter;

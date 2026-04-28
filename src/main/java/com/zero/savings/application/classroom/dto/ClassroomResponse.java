@@ -1,7 +1,7 @@
 package com.zero.savings.application.classroom.dto;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.zero.savings.application.shared.AuditResponse;
+import com.zero.savings.application.shared.base.AuditResponse;
 import com.zero.savings.domain.classroom.Classroom;
 import lombok.Getter;
 

@@ -1,11 +1,13 @@
 package com.zero.savings.application.classroom.dto;
 
-import com.zero.savings.application.shared.PageRequest;
+import com.zero.savings.application.shared.pagination.PageRequest;
 import lombok.Getter;
-import lombok.experimental.SuperBuilder;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@NoArgsConstructor
 @Getter
-@SuperBuilder
+@Setter
 public class ClassroomPageRequest extends PageRequest {
     private String name;
 }
